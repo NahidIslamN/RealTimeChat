@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat app</title>
+</head>
+<body>
+    
+    <textarea  id="chat-log" cols="100", rows="20" ></textarea> <br>
+    <br>
+   
+    <input type="text" id="chat-message-imput">
+
+    <input type="button", value="sent", id="message-submit" >
+
+
+
+    <script>
+        var ws  = new WebSocket('ws://127.0.0.1:8000/ws/sc/')
+        ws.onopen = function(){
+
+        }
+
+        ws.onmessage = function(event){
+            const data = JSON.parse(event.data)
+            // console.log("data",data)
+            document.querySelector('#chat-log').value += (data.mgs + '\n')
+        }
+
+        ws.onclose = function(event){
+
+        }
+
+
+
+
+        document.getElementById('message-submit').onclick = function(event){
+            const message = document.getElementById('chat-message-imput').value
+            ws.send(JSON.stringify(
+                {
+                    'mgs':message
+                }
+            ))
+            document.getElementById('chat-message-imput').value = ""
+            
+            }
+            
+
+    </script>
+    
+</body>
+</html>
